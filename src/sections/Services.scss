@@ -1,0 +1,101 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.services {
+  @include section-spacing(64px, 96px, 64px, 128px);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include desktop {
+      gap: 64px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include desktop {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+  }
+
+  &__intro {
+    color: $color-text-muted;
+
+    @include desktop {
+      flex: none;
+      width: 440px;
+    }
+  }
+
+  // Desktop: 3 cards na primeira linha e 2 na segunda (grade de 6 colunas).
+  &__grid {
+    display: grid;
+    gap: 16px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  &__item {
+    @include tablet {
+      &:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @include desktop {
+      grid-column: span 2;
+
+      &:nth-child(n + 4) {
+        grid-column: span 3;
+      }
+    }
+  }
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  transition: background-color $transition;
+
+  @include tablet {
+    padding: 32px;
+  }
+
+  &:hover {
+    background-color: $color-white;
+  }
+
+  &__number {
+    @include eyebrow;
+    color: $color-olive;
+  }
+
+  &__title {
+    @include heading-3;
+  }
+
+  &__text {
+    color: $color-text-muted;
+  }
+}

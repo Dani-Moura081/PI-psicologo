@@ -1,0 +1,29 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.whatsapp-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-pill;
+  background-color: $color-olive;
+  color: $color-white;
+  transition: background-color $transition;
+
+  &:hover {
+    background-color: $color-olive-dark;
+  }
+
+  @include desktop {
+    right: 24px;
+    bottom: 24px;
+    width: 64px;
+    height: 64px;
+  }
+}

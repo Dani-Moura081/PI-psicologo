@@ -1,0 +1,17 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.photo-placeholder {
+  @include body-s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed $color-beige;
+  border-radius: $radius-sm;
+  background-color: $color-sand;
+  color: $color-text-muted;
+}

@@ -1,0 +1,99 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.footer {
+  @include section-spacing(48px, 72px, 32px, 40px);
+  background-color: $color-text;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include desktop {
+      gap: 56px;
+    }
+  }
+
+  &__top {
+    display: grid;
+    gap: 40px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: 1fr 200px 280px;
+      gap: clamp(40px, 5.5556vw, 80px);
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include tablet {
+      grid-column: 1 / -1;
+
+      @include desktop {
+        grid-column: auto;
+      }
+    }
+  }
+
+  &__name {
+    @include heading-3-small;
+    color: $color-bg;
+  }
+
+  &__tagline {
+    @include body-s;
+    color: $color-beige;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__label {
+    @include eyebrow;
+    color: $color-beige;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__link,
+  &__text {
+    @include ui-nav;
+    display: block;
+    color: $color-bg;
+  }
+
+  &__link {
+    transition: color $transition;
+
+    &:hover {
+      color: $color-white;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline-color: $color-beige;
+    }
+  }
+
+  &__disclaimer {
+    @include body-s;
+    padding-top: 24px;
+    border-top: 1px solid $color-olive;
+    color: $color-beige;
+  }
+}

@@ -1,0 +1,80 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.contact {
+  @include section-spacing(24px, 32px, 64px, 128px);
+
+  &__card {
+    display: grid;
+    gap: 40px;
+    padding: 32px 24px;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    background-color: $color-white;
+
+    @include tablet {
+      padding: 48px;
+    }
+
+    @include desktop {
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(40px, 6.6667vw, 96px);
+      padding: 64px;
+    }
+  }
+
+  &__cta {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .section-title.contact__title {
+    gap: 24px;
+  }
+
+  &__text {
+    color: $color-text-muted;
+
+    @include desktop {
+      @include body-l;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include tablet {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  }
+
+  &__action {
+    width: 100%;
+
+    @include tablet {
+      width: auto;
+    }
+  }
+
+  &__info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 20px;
+    border-top: 1px solid $color-border;
+  }
+
+  &__label {
+    @include eyebrow;
+    color: $color-text-muted;
+  }
+
+  &__value {
+    margin: 0;
+  }
+}

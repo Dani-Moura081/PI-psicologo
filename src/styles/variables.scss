@@ -1,0 +1,32 @@
+// Tokens extraídos do Figma ("Landing Page Psicólogo — Lucas Andrade").
+
+// Cores
+$color-bg: #f6f1e7;
+$color-sand: #e8dcc8;
+$color-beige: #d6c4a8;
+$color-olive: #6b705c;
+$color-olive-dark: #565b48;
+$color-text: #3b2f27;
+$color-text-muted: #6e5f54;
+$color-border: #d9cbb5;
+$color-white: #ffffff;
+
+// Fontes
+$font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+$font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+// Raios
+$radius-sm: 4px;
+$radius-pill: 999px;
+
+// Layout
+$container-max: 1440px;
+$header-height-mobile: 81px;
+$header-height-desktop: 89px;
+
+// Breakpoints (mobile do Figma até 767px, desktop do Figma a partir de 1024px)
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+
+// Transições
+$transition: 0.2s ease;

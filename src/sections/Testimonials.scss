@@ -1,0 +1,93 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.testimonials {
+  @include section-spacing(64px, 128px, 64px, 128px);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    @include desktop {
+      gap: 56px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__disclaimer {
+    color: $color-text-muted;
+  }
+
+  // Desktop: um depoimento em destaque à esquerda e dois empilhados à direita.
+  &__grid {
+    display: grid;
+    gap: 16px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+  }
+
+  &__item {
+    &:first-child {
+      @include tablet {
+        grid-column: 1 / -1;
+      }
+
+      @include desktop {
+        grid-column: 1;
+        grid-row: span 2;
+      }
+    }
+  }
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+  padding: 28px 24px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background-color: $color-white;
+
+  @include tablet {
+    padding: 40px;
+  }
+
+  &__quote {
+    @include heading-3;
+  }
+
+  &__author {
+    @include body-s;
+    color: $color-text-muted;
+  }
+
+  &__tag {
+    @include eyebrow;
+    color: $color-olive;
+  }
+}
+
+.testimonials__item:first-child .testimonial {
+  @include desktop {
+    padding: 56px;
+  }
+
+  .testimonial__quote {
+    @include desktop {
+      font-size: clamp(1.75rem, 3.0556vw, 2.75rem);
+      line-height: 1.1818;
+      letter-spacing: -0.005em;
+    }
+  }
+}

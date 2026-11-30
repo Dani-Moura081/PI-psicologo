@@ -1,0 +1,89 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.hero {
+  &__inner {
+    display: grid;
+    gap: 40px;
+    max-width: $container-max;
+    margin-inline: auto;
+    padding: 40px var(--gutter) 64px;
+
+    @include tablet {
+      padding-block: 56px 80px;
+    }
+
+    // A foto encosta na borda direita da composição, como no Figma.
+    @include desktop {
+      grid-template-columns: 560fr 680fr;
+      gap: clamp(40px, 5.5556vw, 80px);
+      align-items: center;
+      padding: 72px 0 96px var(--gutter);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @include desktop {
+      gap: 32px;
+    }
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+    color: $color-olive;
+  }
+
+  &__title {
+    @include heading-1;
+  }
+
+  &__text {
+    @include body-m;
+    color: $color-text-muted;
+
+    @include desktop {
+      @include body-l;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include tablet {
+      flex-direction: row;
+      gap: 16px;
+    }
+  }
+
+  &__action {
+    width: 100%;
+
+    @include tablet {
+      width: auto;
+    }
+  }
+
+  &__note {
+    @include body-s;
+    color: $color-text-muted;
+  }
+
+  &__photo {
+    height: 420px;
+
+    @include tablet {
+      height: 460px;
+    }
+
+    @include desktop {
+      height: auto;
+      aspect-ratio: 680 / 720;
+    }
+  }
+}

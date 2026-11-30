@@ -1,0 +1,92 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.about {
+  @include section-spacing(64px, 128px, 64px, 128px);
+
+  // No mobile a ordem é título, foto, texto. No desktop a foto fica à esquerda.
+  &__inner {
+    display: grid;
+    gap: 24px;
+    grid-template-areas:
+      'title'
+      'photo'
+      'body';
+
+    @include tablet {
+      gap: 40px 24px;
+    }
+
+    @include desktop {
+      grid-template-columns: 440fr 664fr;
+      grid-template-areas:
+        'photo title'
+        'photo body';
+      grid-template-rows: auto 1fr;
+      column-gap: clamp(40px, 6.6667vw, 96px);
+      row-gap: 28px;
+      align-items: start;
+    }
+  }
+
+  .section-title.about__title {
+    grid-area: title;
+    gap: 24px;
+
+    @include desktop {
+      gap: 28px;
+    }
+  }
+
+  &__photo {
+    grid-area: photo;
+    height: 380px;
+
+    @include tablet {
+      height: 420px;
+    }
+
+    @include desktop {
+      height: auto;
+      aspect-ratio: 440 / 560;
+    }
+  }
+
+  &__body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @include desktop {
+      gap: 28px;
+    }
+  }
+
+  &__text {
+    color: $color-text-muted;
+  }
+
+  &__credentials {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__credential {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-block: 16px;
+    border-top: 1px solid $color-border;
+  }
+
+  &__credential-detail {
+    @include body-s;
+    color: $color-text-muted;
+  }
+
+  &__note {
+    @include body-s;
+    color: $color-olive;
+  }
+}

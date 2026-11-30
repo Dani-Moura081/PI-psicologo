@@ -1,0 +1,65 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.faq {
+  @include section-spacing(64px, 96px, 64px, 128px);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    @include tablet {
+      gap: 40px;
+    }
+
+    @include desktop {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      column-gap: clamp(40px, 6.6667vw, 96px);
+      align-items: start;
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__intro {
+    color: $color-text-muted;
+  }
+
+  &__item {
+    padding-block: 24px;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__trigger {
+    @include heading-3-small;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    text-align: left;
+    transition: color $transition;
+
+    svg {
+      flex: none;
+    }
+
+    &:hover {
+      color: $color-olive;
+    }
+  }
+
+  &__panel {
+    padding-top: 16px;
+  }
+
+  &__answer {
+    color: $color-text-muted;
+  }
+}

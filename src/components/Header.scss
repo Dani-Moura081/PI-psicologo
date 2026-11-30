@@ -1,0 +1,137 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid $color-border;
+  background-color: $color-bg;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 16px;
+
+    @include desktop {
+      padding-block: 20px;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__brand-name {
+    @include heading-3-small;
+    color: $color-text;
+  }
+
+  &__brand-role {
+    @include eyebrow;
+    color: $color-olive;
+  }
+
+  &__nav {
+    display: none;
+
+    @include desktop {
+      display: block;
+    }
+  }
+
+  &__list {
+    display: flex;
+    gap: clamp(24px, 2.7778vw, 40px);
+  }
+
+  &__link {
+    @include ui-nav;
+    display: block;
+    padding-block: 8px;
+    border-bottom: 1px solid transparent;
+    color: $color-text;
+    transition:
+      color $transition,
+      border-color $transition;
+
+    &:hover {
+      border-color: $color-olive;
+      color: $color-olive;
+    }
+  }
+
+  &__cta {
+    display: none;
+
+    @include desktop {
+      display: inline-flex;
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+    color: $color-text;
+
+    @include desktop {
+      display: none;
+    }
+  }
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background-color: $color-bg;
+
+  @include desktop {
+    display: none;
+  }
+
+  &__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 16px;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__nav {
+    padding-top: 24px;
+  }
+
+  &__link {
+    @include heading-2;
+    display: block;
+    padding-block: 18px;
+    border-bottom: 1px solid $color-border;
+    color: $color-text;
+    transition: color $transition;
+
+    &:hover {
+      color: $color-olive;
+    }
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding-block: 24px;
+  }
+
+  &__cta {
+    width: 100%;
+  }
+}

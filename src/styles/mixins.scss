@@ -1,0 +1,122 @@
+@use 'sass:math';
+@use 'variables' as *;
+
+@mixin tablet {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+// Espaçamento vertical das seções: mobile e desktop vêm do Figma,
+// tablet usa o valor intermediário.
+@mixin section-spacing($top-mobile, $top-desktop, $bottom-mobile, $bottom-desktop) {
+  padding-top: $top-mobile;
+  padding-bottom: $bottom-mobile;
+
+  @include tablet {
+    padding-top: math.div($top-mobile + $top-desktop, 2);
+    padding-bottom: math.div($bottom-mobile + $bottom-desktop, 2);
+  }
+
+  @include desktop {
+    padding-top: $top-desktop;
+    padding-bottom: $bottom-desktop;
+  }
+}
+
+// Estilos de texto (equivalem aos text styles do Figma)
+@mixin eyebrow {
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@mixin heading-1 {
+  font-family: $font-display;
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 46px;
+  letter-spacing: -0.01em;
+
+  @include tablet {
+    font-size: clamp(2.5rem, 4.4444vw, 4rem);
+    line-height: 1.125;
+  }
+}
+
+@mixin heading-2 {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.005em;
+
+  @include tablet {
+    font-size: clamp(2rem, 3.0556vw, 2.75rem);
+    line-height: 1.1818;
+  }
+}
+
+// Display/H2 Desktop do Figma, usado em tamanho fixo (ex.: numeração das etapas)
+@mixin heading-2-large {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 52px;
+  letter-spacing: -0.005em;
+}
+
+@mixin heading-3 {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 36px;
+}
+
+@mixin heading-3-small {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 30px;
+}
+
+@mixin body-l {
+  font-family: $font-body;
+  font-size: 18px;
+  line-height: 30px;
+}
+
+@mixin body-m {
+  font-family: $font-body;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+@mixin body-s {
+  font-family: $font-body;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@mixin ui-nav {
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+@mixin ui-button {
+  font-family: $font-body;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}

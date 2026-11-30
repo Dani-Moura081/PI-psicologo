@@ -1,6 +1,5 @@
 import Button from '../components/Button'
 import PhotoPlaceholder from '../components/PhotoPlaceholder'
-import { professional } from '../data/contact'
 import './Hero.scss'
 
 export default function Hero() {

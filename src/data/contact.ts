@@ -12,6 +12,6 @@ export const contactInfo = {
   whatsappDisplay: '(11) 90000-0000',
   hours: 'Segunda a sexta, das 9h às 19h.',
   modalities:
-    'Online, por videochamada, para todo o Brasil. Presencial em Pinheiros, São Paulo (endereço fictício).',
+    'Online, por videochamada, para todo o Brasil. Presencial em Pinheiros, São Paulo - cep 05419-000, N° 579.',
 }
 
